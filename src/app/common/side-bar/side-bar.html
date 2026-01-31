@@ -1,0 +1,525 @@
+<!-- Sidebar -->
+<aside [class.w-64]="sidebarOpen()" [class.w-20]="!sidebarOpen()" class="bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 h-full transition-all duration-300 shadow-lg flex flex-col">
+  <!-- Header -->
+  <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+    <span *ngIf="sidebarOpen()" class="font-bold text-lg text-gray-900 dark:text-white">Fuche</span>
+    <button (click)="toggleSidebar()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Navigation Items -->
+  <nav class="flex-1 p-3 space-y-2 overflow-y-auto">
+    <!-- Dashboard -->
+    <button
+      (click)="selectView('dashboard')"
+      [class.bg-blue-100]="selectedView() === 'dashboard'"
+      [class.dark:bg-blue-900]="selectedView() === 'dashboard'"
+      [class.text-blue-600]="selectedView() === 'dashboard'"
+      [class.dark:text-blue-300]="selectedView() === 'dashboard'"
+      [class.hover:bg-gray-100]="selectedView() !== 'dashboard'"
+      [class.dark:hover:bg-gray-700]="selectedView() !== 'dashboard'"
+      class="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition font-medium text-gray-700 dark:text-gray-300 text-left"
+      [title]="!sidebarOpen() ? 'Dashboard' : ''">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1V9m-9 9l-4-4"></path>
+      </svg>
+      <span [class.hidden]="!sidebarOpen()" class="whitespace-nowrap">Dashboard</span>
+    </button>
+
+    <!-- Players -->
+    <button
+      (click)="selectView('players')"
+      [class.bg-blue-100]="selectedView() === 'players'"
+      [class.dark:bg-blue-900]="selectedView() === 'players'"
+      [class.text-blue-600]="selectedView() === 'players'"
+      [class.dark:text-blue-300]="selectedView() === 'players'"
+      [class.hover:bg-gray-100]="selectedView() !== 'players'"
+      [class.dark:hover:bg-gray-700]="selectedView() !== 'players'"
+      class="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition font-medium text-gray-700 dark:text-gray-300 text-left"
+      [title]="!sidebarOpen() ? 'Jugadores' : ''">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 8.048M12 4.354L9.172 1.501M12 4.354l2.828-2.853m0 8.048L9.172 20.203M12 12.354l2.828 2.853M9.172 20.203L12 23.056m0 0l2.828-2.853"></path>
+      </svg>
+      <span [class.hidden]="!sidebarOpen()" class="whitespace-nowrap">Jugadores</span>
+    </button>
+
+    <!-- Lista -->
+    <button
+      (click)="selectView('lista')"
+      [class.bg-blue-100]="selectedView() === 'lista'"
+      [class.dark:bg-blue-900]="selectedView() === 'lista'"
+      [class.text-blue-600]="selectedView() === 'lista'"
+      [class.dark:text-blue-300]="selectedView() === 'lista'"
+      [class.hover:bg-gray-100]="selectedView() !== 'lista'"
+      [class.dark:hover:bg-gray-700]="selectedView() !== 'lista'"
+      class="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition font-medium text-gray-700 dark:text-gray-300 text-left"
+      [title]="!sidebarOpen() ? 'Lista' : ''">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+      </svg>
+      <span [class.hidden]="!sidebarOpen()" class="whitespace-nowrap">Lista</span>
+    </button>
+
+    <!-- Sorteo -->
+    <button
+      (click)="selectView('sorteo')"
+      [class.bg-blue-100]="selectedView() === 'sorteo'"
+      [class.dark:bg-blue-900]="selectedView() === 'sorteo'"
+      [class.text-blue-600]="selectedView() === 'sorteo'"
+      [class.dark:text-blue-300]="selectedView() === 'sorteo'"
+      [class.hover:bg-gray-100]="selectedView() !== 'sorteo'"
+      [class.dark:hover:bg-gray-700]="selectedView() !== 'sorteo'"
+      class="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition font-medium text-gray-700 dark:text-gray-300 text-left"
+      [title]="!sidebarOpen() ? 'Sorteo' : ''">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <span [class.hidden]="!sidebarOpen()" class="whitespace-nowrap">Sorteo</span>
+    </button>
+  </nav>
+</aside>
+
+<!-- Main Content Area -->
+<div class="h-full w-full overflow-auto bg-gray-50 dark:bg-gray-900 flex flex-col">
+  <div class="p-8 flex-1">
+    <!-- Players View con @for -->
+    @if (selectedView() === 'players') {
+      <div class="space-y-8">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Jugadores</h1>
+          <p class="text-gray-600 dark:text-gray-400 mt-2">Catálogo de jugadores disponibles</p>
+        </div>
+
+        <!-- Players Grid with @for -->
+        @if (allPlayers().length > 0) {
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            @for (player of allPlayers(); track player.id) {
+              <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:shadow-lg transition">
+                <!-- Header con Rating -->
+                <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200 dark:border-gray-700">
+                  <h4 class="font-bold text-gray-900 dark:text-white">{{ player.name }}</h4>
+                  <div class="bg-yellow-400 text-yellow-900 font-bold px-2 py-1 rounded text-sm">
+                    {{ player.rating }}
+                  </div>
+                </div>
+
+                <!-- Player Info -->
+                <div class="space-y-2 text-sm">
+                  <p class="text-xs text-gray-600 dark:text-gray-400">{{ player.club }} · {{ player.liga }}</p>
+                  <p class="text-xs text-gray-600 dark:text-gray-400">{{ player.favoritePosition }}</p>
+
+                  <!-- Stats Grid -->
+                  <div class="grid grid-cols-3 gap-1 text-xs mt-3">
+                    <div class="bg-red-100 dark:bg-red-900 text-red-900 dark:text-red-100 p-1 rounded text-center">
+                      <div class="font-bold">{{ player.stats.pace }}</div>
+                      <div class="text-xs">PAC</div>
+                    </div>
+                    <div class="bg-orange-100 dark:bg-orange-900 text-orange-900 dark:text-orange-100 p-1 rounded text-center">
+                      <div class="font-bold">{{ player.stats.shooting }}</div>
+                      <div class="text-xs">SHO</div>
+                    </div>
+                    <div class="bg-yellow-100 dark:bg-yellow-900 text-yellow-900 dark:text-yellow-100 p-1 rounded text-center">
+                      <div class="font-bold">{{ player.stats.passing }}</div>
+                      <div class="text-xs">PAS</div>
+                    </div>
+                    <div class="bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 p-1 rounded text-center">
+                      <div class="font-bold">{{ player.stats.dribbling }}</div>
+                      <div class="text-xs">DRI</div>
+                    </div>
+                    <div class="bg-blue-100 dark:bg-blue-900 text-blue-900 dark:text-blue-100 p-1 rounded text-center">
+                      <div class="font-bold">{{ player.stats.defense }}</div>
+                      <div class="text-xs">DEF</div>
+                    </div>
+                    <div class="bg-purple-100 dark:bg-purple-900 text-purple-900 dark:text-purple-100 p-1 rounded text-center">
+                      <div class="font-bold">{{ player.stats.physical }}</div>
+                      <div class="text-xs">PHY</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        } @else if (loading()) {
+          <div class="text-center py-12">
+            <div class="inline-block">
+              <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+              <p class="text-gray-600 dark:text-gray-400 mt-4">Cargando jugadores...</p>
+            </div>
+          </div>
+        } @else if (error()) {
+          <div class="bg-red-100 dark:bg-red-900 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-300 px-4 py-3 rounded">
+            <p class="font-bold">Error al cargar jugadores</p>
+            <p class="text-sm">{{ error() }}</p>
+          </div>
+        } @else {
+          <div class="text-center py-12">
+            <p class="text-gray-600 dark:text-gray-400">No hay jugadores disponibles</p>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Dashboard -->
+    @if (selectedView() === 'dashboard') {
+      <div class="space-y-8">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
+          <p class="text-gray-600 dark:text-gray-400 mt-2">Bienvenido al panel principal</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition border border-gray-200 dark:border-gray-700">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">Total Usuarios</p>
+                <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2">1,234</p>
+              </div>
+              <div class="bg-blue-100 dark:bg-blue-900 p-3 rounded-lg">
+                <svg class="w-6 h-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM9 20H4v-2a6 6 0 0112 0v2H9z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition border border-gray-200 dark:border-gray-700">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">Total Tareas</p>
+                <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2">5,678</p>
+              </div>
+              <div class="bg-green-100 dark:bg-green-900 p-3 rounded-lg">
+                <svg class="w-6 h-6 text-green-600 dark:text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition border border-gray-200 dark:border-gray-700">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">Completadas</p>
+                <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2">9,012</p>
+              </div>
+              <div class="bg-purple-100 dark:bg-purple-900 p-3 rounded-lg">
+                <svg class="w-6 h-6 text-purple-600 dark:text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Lista -->
+    @if (selectedView() === 'lista') {
+      <div class="space-y-8">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Creador de Listas</h1>
+          <p class="text-gray-600 dark:text-gray-400 mt-2">Selecciona jugadores para tu equipo</p>
+        </div>
+
+        <!-- Configuration Inputs -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Número de Jugadores -->
+            <div>
+              <label for="numJugadores" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Número de Jugadores
+              </label>
+              <input
+                id="numJugadores"
+                type="number"
+                [(ngModel)]="numJugadores"
+                (change)="onNumJugadoresChange()"
+                min="1"
+                [max]="allPlayers().length"
+                class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            </div>
+            <!-- Número de Equipos -->
+            <div>
+              <label for="numEquipos" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Número de Equipos
+              </label>
+              <input
+                id="numEquipos"
+                type="number"
+                [(ngModel)]="numEquipos"
+                min="0"
+                class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            </div>
+          </div>
+        </div>
+
+        <!-- Chips de Jugadores Seleccionados -->
+        @if (selectedPlayers().length > 0) {
+          <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">
+              Jugadores Seleccionados ({{ selectedPlayers().length }})
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              @for (player of selectedPlayers(); track player.id) {
+                <div class="flex items-center gap-2 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full">
+                  <span class="font-medium text-sm">{{ player.name }}</span>
+                  <button
+                    (click)="removeChip(player)"
+                    class="text-blue-600 dark:text-blue-300 hover:text-blue-900 dark:hover:text-blue-100 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Listado Horizontal de Jugadores -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">
+            Jugadores Disponibles
+          </h3>
+
+          <!-- Filtro de búsqueda -->
+          <div class="mb-4">
+            <input
+              type="text"
+              [(ngModel)]="filterText"
+              placeholder="Buscar por nombre, club, liga, posición..."
+              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+          </div>
+
+          <!-- Botón Agregar Jugador Extra -->
+          <div class="mb-4">
+            <button
+              (click)="openAddPlayerDialog()"
+              class="w-full px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition">
+              + Agregar Jugador Extra
+            </button>
+          </div>
+
+          <!-- Dialog Agregar Jugador -->
+          @if (showAddPlayerDialog()) {
+            <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+              <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 w-96">
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Agregar Jugador Extra</h2>
+                <div class="mb-4">
+                  <label for="playerName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Nombre del Jugador
+                  </label>
+                  <input
+                    id="playerName"
+                    type="text"
+                    [(ngModel)]="newPlayerName"
+                    placeholder="Dejar vacío para nombre automático"
+                    class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="flex gap-3">
+                  <button
+                    (click)="addExtraPlayer()"
+                    class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition">
+                    Agregar
+                  </button>
+                  <button
+                    (click)="closeAddPlayerDialog()"
+                    class="flex-1 px-4 py-2 bg-gray-300 hover:bg-gray-400 dark:bg-gray-600 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-medium rounded-lg transition">
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Listado -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            @for (player of getFilteredPlayers(); track player.id) {
+              <div class="bg-white dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600 p-4 hover:shadow-lg transition">
+                <!-- Checkbox -->
+                <div class="flex items-center gap-3 mb-3">
+                  <input
+                    type="checkbox"
+                    [checked]="isPlayerSelected(player)"
+                    (change)="togglePlayerSelection(player)"
+                    class="w-5 h-5 text-blue-600 rounded cursor-pointer">
+                  <label class="text-sm font-medium text-gray-900 dark:text-white cursor-pointer flex-1">
+                    Seleccionar
+                  </label>
+                </div>
+
+                <!-- Player Info -->
+                <div class="space-y-2">
+                  <h4 class="font-bold text-gray-900 dark:text-white">{{ player.name }}</h4>
+                  <p class="text-xs text-gray-600 dark:text-gray-400">{{ player.club }} · {{ player.liga }}</p>
+
+                  <!-- Rating Badge -->
+                  <div class="inline-block bg-yellow-400 text-yellow-900 font-bold px-2 py-1 rounded text-sm">
+                    {{ player.rating }}
+                  </div>
+
+                  <!-- Stats Grid -->
+                  <div class="grid grid-cols-3 gap-1 text-xs mt-2">
+                    <div class="bg-red-100 dark:bg-red-900 text-red-900 dark:text-red-100 p-1 rounded text-center">
+                      <div class="font-bold">{{ player.stats.pace }}</div>
+                      <div class="text-xs">PAC</div>
+                    </div>
+                    <div class="bg-orange-100 dark:bg-orange-900 text-orange-900 dark:text-orange-100 p-1 rounded text-center">
+                      <div class="font-bold">{{ player.stats.shooting }}</div>
+                      <div class="text-xs">SHO</div>
+                    </div>
+                    <div class="bg-yellow-100 dark:bg-yellow-900 text-yellow-900 dark:text-yellow-100 p-1 rounded text-center">
+                      <div class="font-bold">{{ player.stats.passing }}</div>
+                      <div class="text-xs">PAS</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Sorteo View -->
+    @if (selectedView() === 'sorteo') {
+      <div class="space-y-8">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Generador de Equipos</h1>
+          <p class="text-gray-600 dark:text-gray-400 mt-2">Divide los jugadores en equipos equilibrados</p>
+        </div>
+
+        <!-- Resumen de Jugadores -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">
+            Jugadores Seleccionados ({{ selectedPlayers().length }})
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Total de Jugadores:</p>
+              <p class="text-3xl font-bold text-blue-600 dark:text-blue-400">{{ selectedPlayers().length }}</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Número de Equipos:</p>
+              <p class="text-3xl font-bold text-green-600 dark:text-green-400">{{ numEquipos() > 0 ? numEquipos() : 2 }}</p>
+            </div>
+          </div>
+
+          <!-- Lista de Jugadores Seleccionados -->
+          <div class="mt-6 max-h-48 overflow-y-auto">
+            <div class="flex flex-wrap gap-2">
+              @for (player of selectedPlayers(); track player.id) {
+                <div class="flex items-center gap-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded-full text-xs font-medium">
+                  {{ player.name }}
+                  <span class="ml-1 text-xs bg-blue-200 dark:bg-blue-800 px-1 rounded">{{ player.rating }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón Generar Equipos -->
+        @if (selectedPlayers().length > 0) {
+          <button
+            (click)="generateTeams()"
+            class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-3 px-6 rounded-lg transition shadow-lg">
+            <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            Generar Equipos
+          </button>
+        }
+
+        <!-- Equipos Generados -->
+        @if (generatedTeams().length > 0) {
+          <div class="space-y-6">
+            <!-- Estadísticas Generales -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700">
+              <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Análisis de Equipos</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                @for (stat of teamStats(); track $index) {
+                  <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-700 dark:to-gray-600 p-4 rounded-lg border border-blue-200 dark:border-gray-500">
+                    <h4 class="font-bold text-blue-900 dark:text-blue-300 mb-3">Equipo {{ stat.teamNumber }}</h4>
+                    <div class="space-y-2 text-sm">
+                      <div class="flex justify-between">
+                        <span class="text-gray-700 dark:text-gray-300">Jugadores:</span>
+                        <span class="font-bold text-gray-900 dark:text-white">{{ stat.players }}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-700 dark:text-gray-300">Rating Promedio:</span>
+                        <span class="font-bold text-yellow-600 dark:text-yellow-400">{{ stat.avgRating }}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-700 dark:text-gray-300">PAC Prom:</span>
+                        <span class="font-bold">{{ stat.avgPace }}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-700 dark:text-gray-300">SHO Prom:</span>
+                        <span class="font-bold">{{ stat.avgShooting }}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-700 dark:text-gray-300">PAS Prom:</span>
+                        <span class="font-bold">{{ stat.avgPassing }}</span>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Listas de Equipos -->
+            @for (team of generatedTeams(); track $index) {
+              <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow border-2 border-gray-200 dark:border-gray-700">
+                <div class="mb-4 pb-4 border-b border-gray-200 dark:border-gray-700">
+                  <h3 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    Equipo {{ $index + 1 }}
+                    <span class="text-sm text-gray-600 dark:text-gray-400 ml-2">({{ team.length }} jugadores)</span>
+                  </h3>
+                </div>
+
+                <div class="space-y-3">
+                  @for (player of team; track player.id) {
+                    <div class="flex items-center justify-between bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 p-4 rounded-lg border border-gray-200 dark:border-gray-500 hover:shadow-md transition">
+                      <div class="flex-1">
+                        <h4 class="font-bold text-gray-900 dark:text-white">{{ player.name }}</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">{{ player.club }} · {{ player.liga }}</p>
+                      </div>
+                      <div class="flex items-center gap-4">
+                        <div class="text-right">
+                          <div class="text-xs text-gray-600 dark:text-gray-400">Rating</div>
+                          <div class="text-xl font-bold text-yellow-600 dark:text-yellow-400">{{ player.rating }}</div>
+                        </div>
+                        <div class="w-24 grid grid-cols-2 gap-1">
+                          <div class="bg-red-100 dark:bg-red-900 text-red-900 dark:text-red-100 text-xs text-center font-bold p-1 rounded">
+                            {{ player.stats.pace }}
+                          </div>
+                          <div class="bg-orange-100 dark:bg-orange-900 text-orange-900 dark:text-orange-100 text-xs text-center font-bold p-1 rounded">
+                            {{ player.stats.shooting }}
+                          </div>
+                          <div class="bg-yellow-100 dark:bg-yellow-900 text-yellow-900 dark:text-yellow-100 text-xs text-center font-bold p-1 rounded">
+                            {{ player.stats.passing }}
+                          </div>
+                          <div class="bg-green-100 dark:bg-green-900 text-green-900 dark:text-green-100 text-xs text-center font-bold p-1 rounded">
+                            {{ player.stats.dribbling }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        } @else if (selectedPlayers().length === 0) {
+          <div class="text-center py-12 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+            <svg class="w-16 h-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+            </svg>
+            <p class="text-gray-600 dark:text-gray-400 text-lg">No hay jugadores seleccionados</p>
+            <p class="text-gray-500 dark:text-gray-500 text-sm mt-2">Ve a la vista "Lista" para seleccionar jugadores</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
